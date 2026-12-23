@@ -1,0 +1,27 @@
+name: Check extension
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check scripts and package
+        run: |
+          node --check extension/insert.js
+          node --check extension/router.js
+          python3 scripts/package.py
+          cd dist && sha256sum -c SHA256SUMS
+      - name: Run local Chromium tests
+        working-directory: tests
+        run: |
+          npm ci --ignore-scripts
+          npx --no-install playwright-core install --with-deps chromium
+          npm test
