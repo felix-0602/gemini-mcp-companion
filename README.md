@@ -1,5 +1,7 @@
 # Gemini MCP Companion
 
+**1.7** · [可选的只读 Git 和 ICT 查询服务](server/README.md#中文)。自动读文件开关也控制四种受限查询。浏览器安装包不含服务端。
+
 简体中文 · [English](README.en.md) · [下载安装包](https://github.com/felix-0602/gemini-mcp-companion/releases/latest) · [隐私与安全](SECURITY.md)
 
 给 Gemini 网页版和 [MCP SuperAssistant](https://mcpsuperassistant.ai/) 配套的 Chrome 扩展。它把文件工具的多行结果填回 Gemini 输入框。你可以先检查草稿，也可以让某个对话连续读取文件并自动回传结果。
@@ -17,7 +19,7 @@
 ## 第一次安装
 
 1. 安装 [MCP SuperAssistant](https://mcpsuperassistant.ai/)。按[只读演示教程](docs/setup.md)连接名为 `filesystem` 的 MCP 服务。已有这个服务的用户可直接检查侧栏中是否出现 `filesystem.list_allowed_directories`。
-2. 从 [Releases](https://github.com/felix-0602/gemini-mcp-companion/releases/latest) 下载 `gemini-mcp-companion-v1.5.0.zip`。解压到一个长期保留的位置。
+2. 从 [Releases](https://github.com/felix-0602/gemini-mcp-companion/releases/latest) 下载 `gemini-mcp-companion-v1.7.0.zip`。解压到一个长期保留的位置。
 3. 在 Chrome 地址栏输入 `chrome://extensions/`。开启开发者模式，点击**加载已解压的扩展程序**，选择包含 `manifest.json` 的 `GeminiInsert` 文件夹。用 Git 克隆仓库时，选择 `extension/`。
 4. 刷新 [Gemini](https://gemini.google.com/app)。左下角应出现四个按钮。Chrome 扩展列表里的名称是 **Gemini MCP Insert 修复**。
 

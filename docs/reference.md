@@ -24,7 +24,7 @@ flowchart LR
 
 ## Automatic reads
 
-All names use the `filesystem.` prefix. The allowlist contains the following suffixes.
+For the separate research prefix see [the server guide](../server/README.md). File tool names use the `filesystem.` prefix. The allowlist contains the following suffixes.
 
 | Purpose | Suffixes |
 | --- | --- |
@@ -33,17 +33,19 @@ All names use the `filesystem.` prefix. The allowlist contains the following suf
 | Find paths and metadata | `search_files`, `get_file_info` |
 | Read text | `read_file`, `read_text_file`, `read_multiple_files` |
 
-A user send, a verified automatic send or **继续本轮** arms one reply. The extension processes recognized cards in display order and combines successful results into `function_result` blocks. It skips unsupported cards such as browser tools and `read_media_file`. Mixed replies require manual submission. Manual **Insert** remains independent of the automatic allowlist.
+A user send, a verified automatic send or **继续本轮** arms one reply. The extension processes recognized cards in display order and combines successful results into `function_result` blocks. It skips unsupported cards such as browser tools and `read_media_file`. Mixed tools require manual submission. If a settled reply contains completed reads and a recognized read is still an incomplete placeholder after five seconds, the completed results include a notice about the skipped call. Manual **Insert** remains independent of the automatic allowlist.
 
-## Limits in v1.5.0
+## Limits in v1.7.0
 
 | Check | Behavior |
 | --- | --- |
 | Wait for a turn | The scan expires after 10 minutes. A settled reply has up to 15 seconds to produce a recognized card. |
-| Card execution | The extension stops waiting after 45 seconds per card. The server may still finish. |
-| Combined result | More than 200,000 JavaScript string units including wrappers requires manual selection. Gemini may impose a lower limit. |
+| Card execution | The extension stops waiting after 45 seconds per Run attempt. The server may still finish. |
+| Transport failure | A recognized connection error can trigger two more Run attempts after 2 and 6 seconds. Only the same verified read in the same turn is eligible. A disconnected sidebar can trigger the upstream reconnect button. No retry on timeout alone. |
+| Combined result | A draft is capped at 28,000 UTF-16 units including wrappers. Large responses are labeled as partial and reduced to whole lines. Single lines too large to fit are omitted with a notice. |
 | Draft | A nonempty composer prevents automatic insertion. The send check compares normalized text and then checks exact draft stability during the two-second delay. |
 | Paths | Auto-send expects absolute paths starting with `/` except for the root listing. Windows drive paths require manual review. |
+| Git | The companion can submit simple worktree and ref listings, recognized HEAD or ref values and their file info. It filters packed-refs to ordinary heads, remotes and tags. Config and other Git paths require review. |
 | Repetition | An immediately repeated request signature or a proposed 21st automatic submission turns off auto-send. A manual send or explicit resume starts a fresh count. |
 | Scope | Auto-read is shared across tabs. Auto-send belongs to one conversation in one document. Reload, navigation away, or closing the tab clears it. |
 

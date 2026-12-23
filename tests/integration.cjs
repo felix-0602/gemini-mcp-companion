@@ -108,6 +108,82 @@ async function test(ctx, base) {
   await c.waitForURL(base + '/app/B')
   await ready(c)
   console.log('PASS closing a tab clears auto-send')
+  for (const mode of ['git_log','git_diff','ict_status','ict_score_diff','invalid']) {
+    await c.goto(base+'/app/C?case='+mode)
+    await ready(c)
+    await on(c)
+    await click(c,'继续本轮')
+    if (mode==='invalid') {
+      await c.getByText('查询参数不符合白名单',{exact:true}).waitFor()
+      assert.equal(await c.locator('body').getAttribute('data-runs'),null)
+    } else {
+      await c.locator('output').getByText('research.'+mode,{exact:false}).waitFor()
+      assert.equal(await c.locator('body').getAttribute('data-sends'),'1')
+    }
+    console.log('PASS research:',mode)
+  }
+  for (const mode of ['long','mixed','secretTail']) {
+    await c.goto(base+'/app/C?case='+mode)
+    await ready(c)
+    await on(c)
+    await click(c,'继续本轮')
+    if (mode==='long') {
+      await c.locator('output').getByText('function_result',{exact:false}).waitFor({timeout:15000})
+      const text=await out(c)
+      assert.equal((text.match(/<\/function_result>/g)||[]).length,4)
+      assert.equal((text.match(/部分结果/g)||[]).length,4)
+      assert(text.includes('未执行') && text.length<=28000)
+    } else {
+      await c.getByText(mode==='mixed'?'需核对 · 混合工具':'需核对 · 敏感内容',{exact:true}).waitFor()
+      assert.equal(await out(c),'')
+    }
+    console.log('PASS batch:',mode)
+  }
+  for (const mode of ['trees','refs','packed','info','head','config','traverse','unexpected']) {
+    await c.goto(base + '/app/C?case=' + mode)
+    await ready(c)
+    await on(c)
+    await click(c, '继续本轮')
+    if (['config','traverse','unexpected'].includes(mode)) {
+      await c.getByText('需核对 · 路径或格式', {exact:true}).waitFor()
+      assert.equal(await out(c),'')
+    } else {
+      await c.locator('output').getByText('function_result',{exact:false}).waitFor()
+      if (mode==='packed') {
+        const text=await out(c)
+        assert.match(text,/refs\/heads\/demo/)
+        assert.doesNotMatch(text,/refs\/(stash|codex)/)
+      }
+      assert.equal(await c.locator('body').getAttribute('data-sends'),'1')
+    }
+    console.log('PASS git:',mode)
+  }
+  for (const mode of ['recover', 'connected', 'denied', 'cancel', 'changed', 'draft', 'offline']) {
+    await c.goto(base + '/app/C?case=' + mode)
+    await ready(c)
+    await on(c)
+    await click(c, '继续本轮')
+    await c.locator('.function-result-error').waitFor()
+    if (mode === 'cancel') await c.keyboard.press('Escape')
+    if (mode === 'changed') await c.locator('.xml-results-panel').evaluate(e => {
+      e.textContent = e.textContent.replace('hello.txt', 'other.txt')
+    })
+    if (mode === 'draft') await c.locator('[data-test-id=prompt-input]').fill('my draft')
+    const recover = ['recover', 'connected'].includes(mode)
+    if (recover) {
+      await c.locator('output').getByText('C RESULT', {exact:false}).waitFor()
+      assert.equal(await c.locator('#mcp-sidebar-shadow-host').getAttribute('data-reconnect'),
+        mode === 'recover' ? 'yes' : null)
+    } else if (mode === 'offline') {
+      await c.getByText('重连未成功', {exact:false}).waitFor({timeout:15000})
+    } else {
+      await new Promise(resolve => setTimeout(resolve, 3000))
+      assert.equal(await out(c), '')
+    }
+    assert.equal(await c.locator('body').getAttribute('data-runs'), recover ? '2' : mode === 'offline' ? '3' : '1')
+    assert.equal(await c.locator('body').getAttribute('data-sends'), recover ? '1' : null)
+    console.log('PASS transport:', mode)
+  }
   for (const mode of ['private', 'escape', 'manual']) {
     await c.goto(base + '/app/C?case=' + mode)
     await ready(c)

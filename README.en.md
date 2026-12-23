@@ -1,5 +1,7 @@
 # Gemini MCP Companion
 
+**1.7** · [Optional read-only Git and ICT queries](server/README.md). Auto-read also controls these four tools. Install the servers separately.
+
 [简体中文](README.md) · English · [Download](https://github.com/felix-0602/gemini-mcp-companion/releases/latest) · [Security](SECURITY.md#english)
 
 This Chrome extension works with [MCP SuperAssistant](https://mcpsuperassistant.ai/) on the Gemini website. It inserts multiline filesystem results into the composer. Review each draft yourself or enable automatic replies for one conversation.
@@ -17,7 +19,7 @@ Some Gemini layouts use a Lexical composer. The MCP menu may be missing, or [Ins
 ## Install
 
 1. Install MCP SuperAssistant. Connect a read-only server named `filesystem` using the [demo setup](docs/setup.md#english). Check for `filesystem.list_allowed_directories` in its sidebar.
-2. Download `gemini-mcp-companion-v1.5.0.zip` from [Releases](https://github.com/felix-0602/gemini-mcp-companion/releases/latest). Extract it to a folder you intend to keep.
+2. Download `gemini-mcp-companion-v1.7.0.zip` from [Releases](https://github.com/felix-0602/gemini-mcp-companion/releases/latest). Extract it to a folder you intend to keep.
 3. Open `chrome://extensions/`. Enable **Developer mode** and choose **Load unpacked**. Select the extracted `GeminiInsert` folder containing `manifest.json`. For a Git checkout, select `extension/`.
 4. Refresh [Gemini](https://gemini.google.com/app). Look for four Chinese buttons at the bottom left. Chrome lists the extension as **Gemini MCP Insert 修复**.
 

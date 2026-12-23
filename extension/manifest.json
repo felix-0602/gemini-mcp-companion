@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Gemini MCP Insert 修复",
-  "version": "1.5.0",
-  "description": "Gemini 只读文件工具自动执行与回填。开启自动发送的会话可独立留在后台运行。",
+  "version": "1.7.0",
+  "description": "Gemini 文件和受限只读查询工具自动执行与回填。开启自动发送的会话可独立留在后台运行。",
   "permissions": [
     "storage"
   ],
@@ -12,6 +12,7 @@
         "https://gemini.google.com/*"
       ],
       "js": [
+        "queries.js",
         "insert.js"
       ],
       "run_at": "document_start"

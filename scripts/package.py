@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXT = ROOT / 'extension'
 manifest = json.loads((EXT / 'manifest.json').read_text(encoding='utf-8'))
 version = manifest['version']
-files = ['manifest.json', 'insert.js', 'router.js', 'protocol.txt']
+files = ['manifest.json', 'queries.js', 'insert.js', 'router.js', 'protocol.txt']
 assert manifest['manifest_version'] == 3
 assert manifest['permissions'] == ['storage']
 assert manifest['content_scripts'][0]['matches'] == ['https://gemini.google.com/*']

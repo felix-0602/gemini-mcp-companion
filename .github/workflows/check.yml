@@ -17,6 +17,9 @@ jobs:
         run: |
           node --check extension/insert.js
           node --check extension/router.js
+          node --check server/research.mjs
+          node --check server/filesystem-guard.mjs
+          node tests/queries.cjs
           python3 scripts/package.py
           cd dist && sha256sum -c SHA256SUMS
       - name: Run local Chromium tests
