@@ -10,7 +10,7 @@ When auto-send is on, a normal click on another chat in the sidebar keeps the or
 
 ## When to use the companion
 
-[MCP SuperAssistant 0.7.3](https://github.com/srbhptl39/MCP-SuperAssistant/blob/30bb2045e630d7db3547179f374c15af6f308924/pages/content/src/components/mcpPopover/mcpPopover.tsx#L1271-L1273) already provides Auto Execute, Auto Insert and Auto Submit. Enable MCP and Auto Insert in the composer menu to make Auto Submit available. If those controls work for you, you can use them directly.
+[MCP SuperAssistant 0.7.3](https://github.com/srbhptl39/MCP-SuperAssistant/blob/30bb2045e630d7db3547179f374c15af6f308924/pages/content/src/components/mcpPopover/mcpPopover.tsx#L1271-L1273) already provides Auto Execute, Auto Insert and Auto Submit. Enable MCP and Auto Insert in the composer menu to make Auto Submit available. See the [menu in a local test](docs/upstream.md#english). If those controls work for you, you can use them directly.
 
 Some Gemini layouts use a Lexical composer. The MCP menu may be missing, or [Insert may leave an empty draft](https://github.com/srbhptl39/MCP-SuperAssistant/issues/227). This companion supplies separate controls and keeps auto-sending chats in independent tabs.
 

@@ -10,7 +10,7 @@
 
 ## 什么时候需要这个补丁
 
-[MCP SuperAssistant 0.7.3](https://github.com/srbhptl39/MCP-SuperAssistant/blob/30bb2045e630d7db3547179f374c15af6f308924/pages/content/src/components/mcpPopover/mcpPopover.tsx#L1271-L1273) 已有 Auto Execute、Auto Insert 和 Auto Submit。在输入框旁的 MCP 菜单里启用 MCP 和 Auto Insert 后，Auto Submit 才可用。若官方控件能正常运行，你可以直接使用它们。
+[MCP SuperAssistant 0.7.3](https://github.com/srbhptl39/MCP-SuperAssistant/blob/30bb2045e630d7db3547179f374c15af6f308924/pages/content/src/components/mcpPopover/mcpPopover.tsx#L1271-L1273) 已有 Auto Execute、Auto Insert 和 Auto Submit。在输入框旁的 MCP 菜单里启用 MCP 和 Auto Insert 后，Auto Submit 才可用。见[官方菜单位置与测试截图](docs/upstream.md)。若官方控件能正常运行，你可以直接使用它们。
 
 部分 Gemini 页面换用了 Lexical 编辑器，输入框旁的 MCP 菜单可能缺失，或出现 [Run 成功但 Insert 留空](https://github.com/srbhptl39/MCP-SuperAssistant/issues/227)。这个补丁为这种页面提供独立控件，还能让多个会话各自回传结果。
 
