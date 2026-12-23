@@ -44,14 +44,21 @@ async function test(ctx, base) {
   }
   const active = async (page) => {
     const worker = ctx.serviceWorkers()[0]
-    const current = await worker.evaluate(async () => {
-      const [tab] = await chrome.tabs.query({
-        active: true,
-        lastFocusedWindow: true,
+    const expected = new URL(page.url()).pathname
+    const deadline = Date.now() + 5000
+    let current
+    do {
+      current = await worker.evaluate(async () => {
+        const [tab] = await chrome.tabs.query({
+          active: true,
+          lastFocusedWindow: true,
+        })
+        return chrome.tabs.sendMessage(tab.id, { type: 'gemini:where' })
       })
-      return chrome.tabs.sendMessage(tab.id, { type: 'gemini:where' })
-    })
-    assert.equal(current.path, new URL(page.url()).pathname)
+      if (current.path === expected) return
+      await new Promise((resolve) => setTimeout(resolve, 100))
+    } while (Date.now() < deadline)
+    assert.equal(current.path, expected)
   }
   await a.goto(base + '/app/A')
   await ready(a)

@@ -19,7 +19,7 @@ npx --no-install playwright-core install chromium
 npm test
 ```
 
-On a clean Linux runner, use `npx --no-install playwright-core install --with-deps chromium` to install the native browser dependencies.
+On an Ubuntu 24.04 runner, use `npx --no-install playwright-core install --with-deps chromium` to install the native browser dependencies.
 
 The tests serve synthetic cards on loopback and load a temporary copy of the extension into Chromium. They replace the Gemini origin only in the temporary copy. They use plain-text and rich-text Lexical editors. No Google login, proxy or project files are required. The tests cover separate conversations, tab reuse, stopping with Esc, manual review and a private path. They cannot detect changes to the live Gemini DOM.
 
